@@ -38,7 +38,7 @@
 /dev/pn5[0-9x]+                                 u:object_r:nfc_device:s0
 /dev/nq-nci                                     u:object_r:nfc_device:s0
 /dev/smem_log                                   u:object_r:smem_log_device:s0
-/dev/fingerprint                                u:object_r:fingerprint_device:s0
+/dev/esfp0                                      u:object_r:fingerprint_device:s0
 /dev/dri/card0                                  u:object_r:graphics_device:s0
 /dev/wlan                                       u:object_r:wlan_device:s0
 /dev/qg                                         u:object_r:hvdcp_opti_device:s0
@@ -62,6 +62,10 @@
 /dev/socket/ims_datad                           u:object_r:ims_socket:s0
 /dev/socket/dpmd                                u:object_r:dpmd_socket:s0
 
+# DMA-BUF Heaps
+/dev/dma_heap/qcom,qseecom                      u:object_r:vendor_dmabuf_qseecom_heap_device:s0
+/dev/dma_heap/qcom,qseecom-ta                   u:object_r:vendor_dmabuf_qseecom_ta_heap_device:s0
+
 # remoteproc sysfs
 /sys/devices/platform/soc/[0-9a-f]+\.remoteproc-[^/]+/remoteproc/remoteproc[0-9]+/name     u:object_r:vendor_sysfs_rproc_name:s0
 /sys/devices/platform/soc/[0-9a-f]+\.remoteproc-[^/]+/remoteproc/remoteproc[0-9]+/recovery u:object_r:vendor_sysfs_rproc_recovery:s0
@@ -79,7 +83,7 @@
 /odm/bin/hw/vendor\.somc\.hardware\.modemswitcher@1\.0-service    u:object_r:hal_modemsw_default_exec:s0
 /odm/bin/hw/vendor\.somc\.hardware\.miscta@1\.0-service           u:object_r:hal_miscta_default_exec:s0
 /odm/bin/hw/android\.hardware\.authsecret@1\.0-service-qti        u:object_r:hal_authsecret_default_exec:s0
-/odm/bin/hw/android\.hardware\.gatekeeper@1\.[0-9]+-service-qti   u:object_r:hal_gatekeeper_default_exec:s0
+/odm/bin/hw/android\.hardware\.gatekeeper-service-qti             u:object_r:hal_gatekeeper_default_exec:s0
 /odm/bin/hw/android\.hardware\.keymaster@4\.[0-9]+-service-qti    u:object_r:hal_keymaster_default_exec:s0
 /odm/bin/hw/android\.hardware\.security\.keymint-service-qti      u:object_r:hal_keymint_default_exec:s0
 /odm/bin/ATFWD-daemon                           u:object_r:atfwd_daemon_exec:s0
@@ -153,7 +157,6 @@
 /(system/vendor|vendor)/bin/cashsvr                                                          u:object_r:cashsvr_exec:s0
 /(system/vendor|vendor)/bin/thermanager                                                      u:object_r:thermanager_exec:s0
 /(system/vendor|vendor)/bin/timekeep                                                         u:object_r:timekeep_exec:s0
-/(system/vendor|vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.sony u:object_r:hal_fingerprint_default_exec:s0
 /(system/vendor|vendor)/bin/hw/android\.hardware\.bluetooth@1\.0-service-qti                 u:object_r:hal_bluetooth_default_exec:s0
 /(system/vendor|vendor)/bin/hw/android\.hardware\.boot-service\.qti                          u:object_r:hal_bootctl_default_exec:s0
 /(system/vendor|vendor)/bin/hw/android\.hardware\.gnss-aidl-service-qti                      u:object_r:hal_gnss_qti_exec:s0
@@ -164,6 +167,7 @@
 /(system/vendor|vendor)/bin/hw/android\.hardware\.usb-service\.qti                           u:object_r:hal_usb_default_exec:s0
 /(system/vendor|vendor)/bin/hw/android\.hardware\.usb\.gadget-service\.qti                   u:object_r:hal_usb_default_exec:s0
 /(system/vendor|vendor)/bin/hw/audiohalservice\.qti                                          u:object_r:hal_audio_default_exec:s0
+/(system/vendor|vendor)/bin/hw/fingerprint-service\.sony                                     u:object_r:hal_fingerprint_default_exec:s0
 /(system/vendor|vendor)/bin/hw/vendor\.qti\.hardware\.display\.allocator-service             u:object_r:hal_graphics_allocator_default_exec:s0
 /(system/vendor|vendor)/bin/hw/vendor\.qti\.hardware\.display\.composer-service              u:object_r:hal_graphics_composer_default_exec:s0
 /(system/vendor|vendor)/bin/hw/vendor\.qti\.hardware\.lights\.service                        u:object_r:hal_light_default_exec:s0
@@ -321,9 +325,6 @@
 /data/vendor/time(/.*)?                u:object_r:timekeep_vendor_data_file:s0
 /data/vendor/tzstorage(/.*)?           u:object_r:tzstorage_vendor_data_file:s0
 /data/vendor/wifi(/.*)?                u:object_r:wifi_vendor_data_file:s0
-
-# Misc data files (WARNING: violates core<->vendor boundaries)
-/data/misc/egistec(/.*)?               u:object_r:egistec_misc_data_file:s0
 
 # TODO: Remove them once no need to maintain the backward compatibility. (b/111219177)
 /persist                             u:object_r:rootfs:s0
