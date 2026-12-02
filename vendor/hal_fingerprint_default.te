@@ -1,14 +1,23 @@
 r_dir_file(hal_fingerprint_default, vendor_firmware_file)
-r_dir_rw_file(hal_fingerprint_default, sysfs_fingerprint)
 
-allow hal_fingerprint_default tee_device:file rw_file_perms;
-allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+# Firmware and keymaster partition
+allow hal_fingerprint_default block_device:dir search;
+
+# Sensor
 allow hal_fingerprint_default fingerprint_device:chr_file rw_file_perms;
-allow hal_fingerprint_default uhid_device:chr_file { ioctl w_file_perms };
+allowxperm hal_fingerprint_default fingerprint_device:chr_file ioctl egistec_fp_ioctls;
 
-# TODO(b/36644492): Remove data_between_core_and_vendor_violators once
-# hal_fingerprint no longer directly accesses fingerprintd_data_file.
-typeattribute hal_fingerprint_default data_between_core_and_vendor_violators;
-# access to /data/system/users/[0-9]+/fpdata
-allow hal_fingerprint_default fingerprintd_data_file:file create_file_perms;
-allow hal_fingerprint_default fingerprintd_data_file:dir rw_dir_perms;
+# TZ: Mink
+# TODO: Replalce with smcinvoke_device after SEPolicy rework
+allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+allowxperm hal_fingerprint_default tee_device:chr_file ioctl smcinvoke_ioctls;
+
+# TZ: QSEECom
+# TODO: Replalce with qseecom_device after SEPolicy rework
+allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+allowxperm hal_fingerprint_default tee_device:chr_file ioctl qseecom_ioctls;
+
+# The dma-buf of the TZ app comes from the qseecom heap
+allow hal_fingerprint_default vendor_dmabuf_qseecom_heap_device:chr_file r_file_perms;
+allow hal_fingerprint_default vendor_dmabuf_qseecom_ta_heap_device:chr_file r_file_perms;
+allowxperm hal_fingerprint_default dmabuf_heap_device:chr_file ioctl DMA_HEAP_IOCTL_ALLOC;
